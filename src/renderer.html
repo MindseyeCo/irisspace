@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Iris</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">Iris</div>
+    <div class="window-controls">
+      <button id="back-btn" class="ghost" title="Back">◀</button>
+      <button id="forward-btn" class="ghost" title="Forward">▶</button>
+      <button id="reload-btn" class="ghost" title="Reload">⟳</button>
+      <button id="home-btn" class="ghost" title="Home">⌂</button>
+    </div>
+    <form id="nav-form" class="nav-form">
+      <input id="url-input" type="text" placeholder="Search or enter URL" autocomplete="off" />
+      <button type="submit">Go</button>
+    </form>
+    <div class="toolbar-right">
+      <span id="load-status" class="status-pill">Idle</span>
+      <button id="privacy-btn" class="ghost">Control</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="webview-wrap">
+      <webview id="iris-webview" src="https://duckduckgo.com" allowpopups></webview>
+    </section>
+
+    <aside id="privacy-panel" class="panel hidden">
+      <h2>Privacy & Performance</h2>
+
+      <label><input id="fps-mode" type="checkbox" /> FPS Stability Mode</label>
+      <label><input id="ghost-boot" type="checkbox" /> Ghost Boot Mode</label>
+      <label><input id="strict-mode" type="checkbox" /> Strict Mode</label>
+
+      <div class="setting-block">
+        <span>Theme</span>
+        <select id="theme-select">
+          <option value="obsidian">Obsidian</option>
+          <option value="void-indigo">Void Indigo</option>
+          <option value="carbon-steel">Carbon Steel</option>
+          <option value="night-ember">Night Ember</option>
+        </select>
+      </div>
+
+      <div class="setting-block">
+        <span>Quick Launch</span>
+        <div class="quick-links">
+          <button class="quick-link" data-url="https://www.twitch.tv">Twitch</button>
+          <button class="quick-link" data-url="https://www.youtube.com/live">YouTube Live</button>
+          <button class="quick-link" data-url="https://discord.com/app">Discord</button>
+          <button class="quick-link" data-url="https://developer.mozilla.org">MDN</button>
+        </div>
+      </div>
+
+      <button id="clear-data">Clear Session Data</button>
+      <p class="hint">For Windows build: run <code>npm run dist:win</code>.</p>
+    </aside>
+  </main>
+
+  <script src="./renderer.js"></script>
+</body>
+</html>

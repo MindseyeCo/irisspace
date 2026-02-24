@@ -1,0 +1,41 @@
+{
+  "name": "iris-browser",
+  "version": "0.1.0",
+  "description": "Iris - Chromium-based gaming and privacy browser for Windows",
+  "main": "src/main.js",
+  "author": "WyvernScale",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "lint": "node --check src/main.js && node --check src/preload.js && node --check src/renderer.js",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "build": {
+    "appId": "com.wyvernscale.iris",
+    "productName": "Iris",
+    "asar": true,
+    "files": [
+      "src/**/*",
+      "index.html",
+      "package.json"
+    ],
+    "directories": {
+      "buildResources": "build"
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Iris-Setup-${version}.${ext}"
+    }
+  },
+  "devDependencies": {
+    "electron": "^31.0.2",
+    "electron-builder": "^24.13.3"
+  }
+}
